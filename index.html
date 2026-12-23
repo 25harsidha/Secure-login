@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Secure Login System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+    <section class="card">
+      <div class="brand-mark">S</div>
+      <p class="eyebrow">THIRANEX INTERNSHIP PROJECT</p>
+      <h1>Secure Login System</h1>
+      <p class="subtitle">Create an account or sign in securely.</p>
+
+      <div id="authArea">
+        <div class="tabs">
+          <button class="tab active" id="loginTab" type="button">Login</button>
+          <button class="tab" id="registerTab" type="button">Register</button>
+        </div>
+
+        <form id="authForm">
+          <label for="username">Username</label>
+          <input id="username" name="username" type="text" minlength="3"
+            maxlength="20" autocomplete="username" placeholder="e.g. student_01" required>
+
+          <label for="password">Password</label>
+          <div class="password-wrap">
+            <input id="password" name="password" type="password" minlength="8"
+              maxlength="72" autocomplete="current-password" placeholder="At least 8 characters" required>
+            <button id="togglePassword" class="show-btn" type="button">Show</button>
+          </div>
+          <p class="hint">Use at least 8 characters. Passwords are stored as bcrypt hashes.</p>
+          <button class="primary" id="submitButton" type="submit">Login</button>
+        </form>
+      </div>
+
+      <section id="dashboard" class="dashboard hidden">
+        <div class="success-icon">✓</div>
+        <h2>Welcome, <span id="welcomeName"></span>!</h2>
+        <p>You are signed in to your secure account.</p>
+        <button class="primary" id="logoutButton" type="button">Logout</button>
+      </section>
+
+      <p id="message" class="message" role="status" aria-live="polite"></p>
+      <div class="security-note"><span>🔒</span> Protected with password hashing, input validation and session management.</div>
+    </section>
+    <footer>Learning project · Do not use as-is for production deployment</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
